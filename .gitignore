@@ -1,0 +1,20 @@
+# Abhängigkeiten und lokales Node
+node_modules/
+.tools/
+
+# Builds
+dist/
+dist-subpath/
+
+# Testergebnisse
+test-results/
+playwright-report/
+coverage/
+lighthouse-report*
+*.report.html
+
+# Sonstiges
+fuer-github/
+.DS_Store
+*.log
+.env*

@@ -1,6 +1,6 @@
-# Testet, baut und ver√∂ffentlicht Eulenzeit auf GitHub Pages.
-# Einmalig n√∂tig: Repository ‚Üí Settings ‚Üí Pages ‚Üí Source: ‚ÄûGitHub Actions‚Äú.
-name: Tests und Ver√∂ffentlichung
+# Testet, baut und veröffentlicht Eulenzeit auf GitHub Pages.
+# Einmalig nötig: Repository → Settings → Pages → Source: „GitHub Actions“.
+name: Tests und Veröffentlichung
 
 on:
   push:

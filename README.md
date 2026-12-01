@@ -26,6 +26,8 @@ lokal auf dem Gerät gespeichert.
 ## Veröffentlichen (GitHub Pages)
 
 Jeder Push auf `main` testet, baut und veröffentlicht automatisch (`.github/workflows/deploy.yml`).
+Änderungen kommen per `git commit` und `git push` ins Repository, nicht per Upload über die
+GitHub-Webseite: Dabei gehen Dateien wie `.gitignore` verloren (DECISIONS D44).
 Einmalig: Repository → **Settings → Pages → Source: GitHub Actions**. Die App liegt dann unter
 `https://<name>.github.io/<repository>/`. Suchmaschinen sind ausgesperrt (privates Familienprojekt).
 

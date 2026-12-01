@@ -322,3 +322,20 @@ gerückte 12 nicht berührt; er bleibt deutlich kürzer als der Minutenzeiger (8
   wie in den Übungen, dazu sanftes Schweben (`--float-distance` 8 px, `--motion-float` 4 s je Richtung).
   Das Schweben liegt am Wrapper der Seite, die Tack-Komponente bleibt unverändert. Dekorativ (`aria-hidden`).
   „Bewegung reduzieren“ schaltet Schweben und Blinzeln ab.
+
+## Audit-Folgen (2026-12-01)
+
+### D43 · Fehlergrenze statt weißer Seite
+- `src/app/ErrorBoundary.tsx` umschließt alle Bildschirme in `App.tsx`. Bei einem Laufzeitfehler erscheint
+  „Ups!“ mit Tack (Gefieder sonne, wie bei Tipps) und dem Knopf „Zurück zur Levelauswahl“; der Fokus liegt
+  auf der Überschrift.
+- Zurückgesetzt wird über den Knopf oder bei einem Routenwechsel (`resetKey` = Hash der Route).
+- Der Fehler landet nur in der Browser-Konsole: kein Fehler-Tracking, keine Requests (D34).
+
+### D44 · Git statt Web-Upload
+- Das Repository bekommt per `git push` Änderungen, nicht mehr per Upload über die GitHub-Webseite. Beim Upload
+  gingen Dotfiles verloren (`.gitignore`), und ein Tippfehler im Ordnernamen (`.guthub`) hatte das
+  Deployment verhindert.
+- `.gitignore` wurde wiederhergestellt, `scripts/prepare-upload.mjs` (Ordner `fuer-github/`) entfällt.
+- Die Umlaute in `.github/workflows/deploy.yml` waren beim Upload falsch kodiert (UTF-8 als MacRoman gelesen) und
+  sind jetzt korrigiert.

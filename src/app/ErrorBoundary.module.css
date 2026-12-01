@@ -1,0 +1,11 @@
+.screen {
+  align-items: center;
+}
+
+.title {
+  text-align: center;
+}
+
+.title:focus {
+  outline: none;
+}

@@ -90,10 +90,17 @@
   transform: none;
 }
 
+/*
+ * Feste Breite: Die Uhr ist „höchstens 100 %“ breit. Ohne eigene Breite des Behälters wäre das ein
+ * Zirkelschluss, und das SVG fiele auf seine Standardbreite von 300 px zurück (seitliches Scrollen).
+ */
 .clock {
   --mini-clock-size: var(--level-clock-size);
+  box-sizing: content-box;
   display: inline-flex;
   flex: none;
+  width: var(--mini-clock-size);
+  height: var(--mini-clock-size);
   padding: var(--space-1);
   border-radius: var(--radius-pill);
   background: var(--level-tint);

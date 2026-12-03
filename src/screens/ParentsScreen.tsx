@@ -100,7 +100,7 @@ export function ParentsScreen({
   return (
     <ScreenColumn>
       <h1 ref={headingRef} tabIndex={-1} className={styles.title}>
-        Für Eltern
+        Elternbereich
       </h1>
 
       {!unlocked ? (

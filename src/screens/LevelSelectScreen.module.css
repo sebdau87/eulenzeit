@@ -18,21 +18,59 @@
   color: var(--color-sonne);
 }
 
-.lead {
-  color: var(--color-ink-weich);
-}
-
-.list {
+/* Tack begrüßt: Blase links (Zipfel zu Tack), Tack rechts – wie TackRow, Ton neutral. */
+.greeting {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  align-items: center;
+  gap: var(--space-2);
 }
 
+.bubble {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- Levelfarben ---------- */
+[data-color='lavendel'] {
+  --level: var(--color-lavendel);
+  --level-tint: var(--color-lavendel-tint);
+  --level-deep: var(--color-lavendel-deep);
+}
+
+[data-color='sonne'] {
+  --level: var(--color-sonne);
+  --level-tint: var(--color-sonne-tint);
+  --level-deep: var(--color-sonne-deep);
+}
+
+[data-color='rose'] {
+  --level: var(--color-rose);
+  --level-tint: var(--color-rose-tint);
+  --level-deep: var(--color-rose-deep);
+}
+
+[data-color='himmel'] {
+  --level: var(--color-himmel);
+  --level-tint: var(--color-himmel-tint);
+  --level-deep: var(--color-himmel-deep);
+}
+
+[data-color='minze'] {
+  --level: var(--color-minze);
+  --level-tint: var(--color-minze-tint);
+  --level-deep: var(--color-minze-deep);
+}
+
+[data-color='pfirsich'] {
+  --level: var(--color-pfirsich);
+  --level-tint: var(--color-pfirsich-tint);
+  --level-deep: var(--color-pfirsich-deep);
+}
+
+/* ---------- Levelkarte ---------- */
 .card {
   composes: pressable from '../components/shared/pressable.module.css';
+  --edge-color: var(--level);
   justify-content: flex-start;
   gap: var(--space-4);
   width: 100%;
@@ -52,38 +90,51 @@
   transform: none;
 }
 
-.number {
+.clock {
+  --mini-clock-size: var(--level-clock-size);
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
   flex: none;
-  width: var(--button-height);
-  height: var(--button-height);
+  padding: var(--space-1);
   border-radius: var(--radius-pill);
-  background: var(--color-lavendel);
-  font-family: var(--font-display);
-  font-weight: var(--weight-semibold);
-  font-size: var(--type-heading-size);
+  background: var(--level-tint);
 }
 
-.card[aria-disabled='true'] .number {
+.card[aria-disabled='true'] .clock {
   background: var(--color-kante);
+}
+
+.card[aria-disabled='true'] .clock > * {
+  opacity: var(--locked-opacity);
 }
 
 .text {
   display: flex;
+  flex: 1;
   flex-direction: column;
   min-width: 0;
+}
+
+.levelNo,
+.description,
+.status {
+  font-size: var(--type-hint-size);
+  line-height: var(--type-hint-line);
+}
+
+.levelNo {
+  font-weight: var(--weight-extrabold);
+  color: var(--level-deep);
+}
+
+.card[aria-disabled='true'] .levelNo {
+  color: var(--color-ink-weich);
 }
 
 .title {
   font-weight: var(--weight-extrabold);
 }
 
-.description,
-.status {
-  font-size: var(--type-hint-size);
-  line-height: var(--type-hint-line);
+.description {
   color: var(--color-ink-weich);
 }
 
@@ -91,8 +142,9 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  margin-top: var(--space-1);
+  margin-top: var(--space-2);
   font-weight: var(--weight-bold);
+  color: var(--color-ink-weich);
 }
 
 .status svg {
@@ -104,9 +156,118 @@
   color: var(--color-minze-deep);
 }
 
-.footer {
+.status .starSmall {
+  margin-left: var(--space-2);
+  color: var(--color-sonne-deep);
+}
+
+.dots {
+  display: inline-flex;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+
+.dot {
+  width: var(--streak-dot-size);
+  height: var(--streak-dot-size);
+  border-radius: var(--radius-pill);
+  background: var(--color-kante);
+}
+
+.dot[data-on='true'] {
+  background: var(--level-deep);
+}
+
+/* ---------- „Weiter“-Karte: das eine laute Element der Seite ---------- */
+.featured {
+  --edge-color: var(--level-deep);
+  padding: var(--space-5);
+  background: var(--level-tint);
+}
+
+.featured .clock {
+  --mini-clock-size: var(--level-clock-size-large);
+  background: var(--color-weiss);
+}
+
+.featured .title {
+  font-family: var(--font-display);
+  font-weight: var(--weight-semibold);
+  font-size: var(--type-heading-size);
+  line-height: var(--type-heading-line);
+}
+
+.featuredRow {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  align-items: center;
+  justify-content: space-between;
   gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.featuredRow .dots {
+  margin-top: 0;
+}
+
+.go {
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--level-deep);
+  color: var(--color-weiss);
+  font-size: var(--type-button-size);
+  line-height: var(--type-button-line);
+  font-weight: var(--weight-extrabold);
+}
+
+/* ---------- Alle Level ---------- */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sectionTitle {
+  font-family: var(--font-text);
+  font-weight: var(--weight-extrabold);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line);
+  color: var(--color-ink-weich);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--level-columns), minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grid > li {
+  display: flex;
+}
+
+/* ---------- Fuß: Elternbereich und Über-Link ---------- */
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+/* Einfacher Textlink (DECISIONS D45): für Nebensächliches, Berührfläche trotzdem 56 px hoch. */
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-s);
+  font-size: var(--type-hint-size);
+  line-height: var(--type-hint-line);
+  font-weight: var(--weight-bold);
+  color: var(--color-ink-weich);
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
 }

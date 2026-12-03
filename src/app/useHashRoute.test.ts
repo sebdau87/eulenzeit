@@ -27,7 +27,7 @@ describe('titleFor', () => {
   it.each([
     [{ name: 'levels' } as const, 'Eulenzeit'],
     [{ name: 'level', level: 3 } as const, 'Level 3: Viertel nach und vor – Eulenzeit'],
-    [{ name: 'eltern' } as const, 'Für Eltern – Eulenzeit'],
+    [{ name: 'eltern' } as const, 'Elternbereich – Eulenzeit'],
     [{ name: 'ueber' } as const, 'Über Eulenzeit – Eulenzeit'],
     [{ name: 'komponenten' } as const, 'Komponenten – Eulenzeit'],
   ])('%j → %s', (route, title) => expect(titleFor(route)).toBe(title));

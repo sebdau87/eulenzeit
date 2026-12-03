@@ -202,7 +202,7 @@ dafür längere, kräftigere Striche bei 12, 3, 6 und 9 zur Orientierung (auch a
 etwas kräftiger). Screenreader bekommen die Zeigerbeschreibung, nicht die Lösung.
 
 ### D31 · Eltern-Hürde und Eltern-Bereich
-- Erreichbar über „Für Eltern“ unten in der Levelauswahl (`#/eltern`).
+- Erreichbar über „Elternbereich“ (bis D45: „Für Eltern“) unten in der Levelauswahl (`#/eltern`).
 - Hürde: Einmaleins-Aufgabe mit Faktoren 6–9 als Texteingabe. Für Kinder von 6–8 meist zu schwer,
   für Erwachsene trivial; nach falscher Antwort neue Aufgabe. **Keine Sicherheitsfunktion**,
   nur Schutz vor versehentlichem Umstellen. Wird bei jedem Besuch neu verlangt.
@@ -313,8 +313,8 @@ gerückte 12 nicht berührt; er bleibt deutlich kürzer als der Minutenzeiger (8
 - Rückgängig nur über „Fortschritt zurücksetzen“; darauf weist die Rückfrage hin.
 
 ### D42 · Über-Seite
-- Erreichbar über „Über Eulenzeit“ neben „Für Eltern“ in der Levelauswahl (`#/ueber`), ohne Eltern-Hürde.
-  Ein Knopf wie „Für Eltern“, kein Textlink: Links gibt es im Designsystem bisher nicht.
+- Erreichbar über „Über Eulenzeit“ in der Levelauswahl (`#/ueber`), ohne Eltern-Hürde.
+  Seit D45 ein einfacher Textlink unter „Elternbereich“ (vorher ein Knopf).
 - Inhalt: Kurzbeschreibung, Lernprojekt von Sebastian mit Claude Code, Stand. Weiterhin keine externen Links.
 - Stand als `MM/JJJJ` aus dem Build-Datum (`__BUILD_STAND__` in `vite.config.ts`, `src/globals.d.ts`, `src/buildInfo.ts`) –
   stimmt nach jedem Deploy ohne Handpflege.
@@ -339,3 +339,21 @@ gerückte 12 nicht berührt; er bleibt deutlich kürzer als der Minutenzeiger (8
 - `.gitignore` wurde wiederhergestellt, `scripts/prepare-upload.mjs` (Ordner `fuer-github/`) entfällt.
 - Die Umlaute in `.github/workflows/deploy.yml` waren beim Upload falsch kodiert (UTF-8 als MacRoman gelesen) und
   sind jetzt korrigiert.
+
+## Startseite neu (2026-12-03)
+
+### D45 · Einladendere Levelauswahl
+- Tack begrüßt oben mit Sprechblase (Ton neutral, Gefieder lavendel, Muster wie `TackRow`). Der Text hängt
+  vom Stand ab: Erststart, „Weiter mit <Level>?“ oder alles geschafft.
+- Das erste freie, noch nicht geschaffte Level steht als große „Weiter“-Karte oben (Tint-Fläche, Kante in Deep,
+  „Los geht’s“). Sie ist das einzige laute Element der Seite. Die übrigen Level stehen unter „Alle Level“,
+  am Phone in einer, ab Tablet in zwei Spalten (`--level-columns`).
+- Jedes Level hat reihum eine Pastellfarbe (lavendel, sonne, rose, himmel, minze, pfirsich) und eine Mini-Uhr
+  ohne Zahlen (D30) mit einer typischen Zeit des Levels (`preview` in `domain/levels`). Die Uhr ist Schmuck
+  (`aria-hidden`), Titel und Beschreibung tragen den Inhalt.
+- Fortschritt sichtbar: Serie als 5 Punkte, „Geschafft“ mit Häkchen und Sternen. Der volle Statustext bleibt
+  über `aria-describedby` für Screenreader erhalten.
+- „Für Eltern“ heißt jetzt „Elternbereich“ (Knopf, Überschrift, Seitentitel).
+- Neues Muster im Designsystem: einfacher Textlink (Ink weich, unterstrichen, Hinweisgröße, Berührfläche
+  `--touch-min` hoch) für Nebensächliches, zuerst für „Über Eulenzeit“. Ein echter Link (`href="#/ueber"`).
+- Neue Tokens: `--level-clock-size(-large)`, `--streak-dot-size`, `--level-columns`, `--locked-opacity`.

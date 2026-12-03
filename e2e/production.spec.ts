@@ -33,7 +33,7 @@ test.describe('Produktions-Build: Datenschutz und keine Installation', () => {
     await page.getByRole('button', { name: 'Prüfen' }).click();
     await page.getByRole('button', { name: 'Weiter', exact: true }).click();
     await page.getByRole('button', { name: 'Zur Levelauswahl' }).click();
-    await page.getByRole('button', { name: 'Für Eltern' }).click();
+    await page.getByRole('button', { name: 'Elternbereich' }).click();
     await page.waitForLoadState('networkidle');
 
     expect(foreign).toEqual([]);

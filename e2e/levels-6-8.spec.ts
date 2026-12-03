@@ -97,7 +97,7 @@ test.describe('Speichern und Eltern-Bereich', () => {
   test('Eltern-Hürde, Wortvariante umstellen, bleibt gespeichert', async ({ page }) => {
     await seedProgress(page, 3);
     await page.goto('/#/');
-    await page.getByRole('button', { name: 'Für Eltern' }).click();
+    await page.getByRole('button', { name: 'Elternbereich' }).click();
     await expect(page.getByRole('radio')).toHaveCount(0);
 
     const solveGate = async () => {
@@ -121,7 +121,7 @@ test.describe('Speichern und Eltern-Bereich', () => {
     const level8 = page.getByRole('button', { name: /Level 8/ });
     await expect(level8).toHaveAttribute('aria-disabled', 'true');
 
-    await page.getByRole('button', { name: 'Für Eltern' }).click();
+    await page.getByRole('button', { name: 'Elternbereich' }).click();
     const label = (await page.getByText(/Wie viel ist \d × \d\?/).textContent())!;
     const [, a, b] = label.match(/(\d) × (\d)/)!;
     await page.getByLabel(label).fill(String(Number(a) * Number(b)));

@@ -43,7 +43,7 @@ export function titleFor(route: Route): string {
     case 'level':
       return `Level ${route.level}: ${getLevel(route.level).title} – Eulenzeit`;
     case 'eltern':
-      return 'Für Eltern – Eulenzeit';
+      return 'Elternbereich – Eulenzeit';
     case 'ueber':
       return 'Über Eulenzeit – Eulenzeit';
     case 'komponenten':

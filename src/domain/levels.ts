@@ -1,3 +1,5 @@
+import type { ClockTime } from './time';
+
 export type LevelId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
 /**
@@ -21,6 +23,8 @@ export interface LevelDef {
   review: readonly number[];
   /** Spielbar? (Erlaubt, Level anzukündigen, bevor sie fertig sind.) */
   playable: boolean;
+  /** Typische Uhrzeit des Levels für die Mini-Uhr in der Levelauswahl. */
+  preview: ClockTime;
 }
 
 const range = (from: number, to: number, step = 1) =>
@@ -30,8 +34,8 @@ const FIVES = range(0, 55, 5);
 const ODD = range(0, 59).filter((m) => m % 5 !== 0);
 
 export const LEVELS: readonly LevelDef[] = [
-  { id: 1, kind: 'clock-to-words', title: 'Volle Stunden', description: 'Drei Uhr, vier Uhr …', minutes: [0], review: [], playable: true },
-  { id: 2, kind: 'clock-to-words', title: 'Halbe Stunden', description: 'Halb vier, halb fünf …', minutes: [30], review: [0], playable: true },
+  { id: 1, kind: 'clock-to-words', title: 'Volle Stunden', description: 'Drei Uhr, vier Uhr …', minutes: [0], review: [], playable: true, preview: { hour: 3, minute: 0 } },
+  { id: 2, kind: 'clock-to-words', title: 'Halbe Stunden', description: 'Halb vier, halb fünf …', minutes: [30], review: [0], playable: true, preview: { hour: 4, minute: 30 } },
   {
     id: 3,
     kind: 'clock-to-words',
@@ -40,6 +44,7 @@ export const LEVELS: readonly LevelDef[] = [
     minutes: [15, 45],
     review: [0, 30],
     playable: true,
+    preview: { hour: 3, minute: 15 },
   },
   {
     id: 4,
@@ -49,12 +54,13 @@ export const LEVELS: readonly LevelDef[] = [
     minutes: [5, 10, 20, 25, 35, 40, 50, 55],
     review: [0, 15, 30, 45],
     playable: true,
+    preview: { hour: 5, minute: 10 },
   },
-  { id: 5, kind: 'clock-to-words', title: 'Jede Minute', description: 'Vier Uhr siebzehn …', minutes: ODD, review: FIVES, playable: true },
-  { id: 6, kind: 'clock-to-digital', title: 'Analog und digital', description: 'Von der Uhr zur Digitalzeit', minutes: range(0, 59), review: [], playable: true },
-  { id: 7, kind: 'digital-to-clock', title: 'Zeiger stellen', description: 'Stell die Uhr selbst', minutes: FIVES, review: [], playable: true },
+  { id: 5, kind: 'clock-to-words', title: 'Jede Minute', description: 'Vier Uhr siebzehn …', minutes: ODD, review: FIVES, playable: true, preview: { hour: 4, minute: 17 } },
+  { id: 6, kind: 'clock-to-digital', title: 'Analog und digital', description: 'Von der Uhr zur Digitalzeit', minutes: range(0, 59), review: [], playable: true, preview: { hour: 9, minute: 41 } },
+  { id: 7, kind: 'digital-to-clock', title: 'Zeiger stellen', description: 'Stell die Uhr selbst', minutes: FIVES, review: [], playable: true, preview: { hour: 2, minute: 25 } },
   // Level 7 und 8 nur in Fünferschritten (DECISIONS D13, D29).
-  { id: 8, kind: 'words-to-clock', title: 'Zeit in Worten', description: 'Fünf vor halb elf …', minutes: FIVES, review: [], playable: true },
+  { id: 8, kind: 'words-to-clock', title: 'Zeit in Worten', description: 'Fünf vor halb elf …', minutes: FIVES, review: [], playable: true, preview: { hour: 10, minute: 25 } },
 ];
 
 /** Richtige Antworten in Folge, die das nächste Level freischalten. */

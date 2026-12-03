@@ -117,6 +117,12 @@
   --star-size: 32px;
   --icon-size: 24px;
   --hand-bar-height: 6px;
+  /* Levelauswahl (D45): Mini-Uhren, Serienpunkte, Spalten, gesperrte Level */
+  --level-clock-size: 56px;
+  --level-clock-size-large: 88px;
+  --streak-dot-size: 12px;
+  --level-columns: 1;
+  --locked-opacity: 0.45;
 
   /* ---------- Bewegung ---------- */
   --motion-fast: 150ms;
@@ -137,6 +143,9 @@
     --tack-size: 104px;
     --answer-height: 72px;
     --button-height: 64px;
+    --level-clock-size: 64px;
+    --level-clock-size-large: 104px;
+    --level-columns: 2;
   }
 }
 
@@ -166,6 +175,7 @@
     --tack-size: 64px;
     --answer-height: var(--touch-min);
     --button-height: var(--touch-min);
+    --level-clock-size-large: 72px;
   }
 }
 

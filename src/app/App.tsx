@@ -52,7 +52,6 @@ export function App() {
             progress={progress}
             onStart={(level) => navigate({ name: 'level', level })}
             onParents={() => navigate({ name: 'eltern' })}
-            onAbout={() => navigate({ name: 'ueber' })}
           />
         );
     }

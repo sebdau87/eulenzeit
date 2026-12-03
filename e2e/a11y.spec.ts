@@ -25,7 +25,7 @@ test.describe('Barrierefreiheit (axe, WCAG 2.2 AA)', () => {
     await seedProgress(page, 3);
     await page.goto('/#/');
     await expectNoViolations(page, 'Levelauswahl');
-    await page.getByRole('button', { name: 'Für Eltern' }).click();
+    await page.getByRole('button', { name: 'Elternbereich' }).click();
     await expectNoViolations(page, 'Eltern-Hürde');
     const label = (await page.getByText(/Wie viel ist \d × \d\?/).textContent())!;
     const [, a, b] = label.match(/(\d) × (\d)/)!;
@@ -44,7 +44,7 @@ test.describe('Barrierefreiheit (axe, WCAG 2.2 AA)', () => {
 
   test('Über-Seite', async ({ page }) => {
     await page.goto('/#/');
-    await page.getByRole('button', { name: 'Über Eulenzeit' }).click();
+    await page.getByRole('link', { name: 'Über Eulenzeit' }).click();
     await expect(page.getByRole('heading', { name: 'Über Eulenzeit' })).toBeVisible();
     await expectNoViolations(page, 'Über-Seite');
   });
@@ -140,7 +140,7 @@ test.describe('Barrierefreiheit (ergänzend)', () => {
     await page.goto('/#/level/1');
     await expect(page).toHaveTitle('Level 1: Volle Stunden – Eulenzeit');
     await page.goto('/#/eltern');
-    await expect(page).toHaveTitle('Für Eltern – Eulenzeit');
+    await expect(page).toHaveTitle('Elternbereich – Eulenzeit');
     await page.goto('/#/ueber');
     await expect(page).toHaveTitle('Über Eulenzeit – Eulenzeit');
   });

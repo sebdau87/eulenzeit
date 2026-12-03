@@ -94,13 +94,15 @@ function LevelCard({
             {s.text}
           </span>
         )}
-        {featured && (
-          <span className={styles.featuredRow}>
-            <StreakDots streak={s.lp.streak} />{' '}
-            <span className={styles.go}>Los geht’s</span>
-          </span>
-        )}
       </span>
+      {/* Eigene Zeile über die volle Kartenbreite: passt auch bei 320 px (WCAG 1.4.10). */}
+      {featured && (
+        <span className={styles.featuredRow}>
+          {' '}
+          <StreakDots streak={s.lp.streak} />{' '}
+          <span className={styles.go}>Los geht’s</span>
+        </span>
+      )}
     </button>
   );
 }

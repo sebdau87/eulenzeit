@@ -112,6 +112,8 @@
   flex: 1;
   flex-direction: column;
   min-width: 0;
+  /* Lange Titel („Fünf-Minuten-Schritte“) brechen um statt seitlich herauszuragen. */
+  overflow-wrap: break-word;
 }
 
 .levelNo,
@@ -181,6 +183,7 @@
 /* ---------- „Weiter“-Karte: das eine laute Element der Seite ---------- */
 .featured {
   --edge-color: var(--level-deep);
+  flex-wrap: wrap;
   padding: var(--space-5);
   background: var(--level-tint);
 }
@@ -188,6 +191,11 @@
 .featured .clock {
   --mini-clock-size: var(--level-clock-size-large);
   background: var(--color-weiss);
+}
+
+/* Deep auf Tint erreicht bei Rose und Pfirsich keine 4,5:1 – dort steht „Level N“ in Ink weich. */
+.featured .levelNo {
+  color: var(--color-ink-weich);
 }
 
 .featured .title {
@@ -202,8 +210,8 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  flex: 1 1 100%;
   gap: var(--space-3);
-  margin-top: var(--space-3);
 }
 
 .featuredRow .dots {
